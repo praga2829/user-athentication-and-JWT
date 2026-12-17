@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Authentication & JWT</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="card">
+    <h1>User Authentication & JWT</h1>
+    <p class="sub">Register, log in, and manage your private goals.</p>
+
+    <section id="auth">
+      <div class="tabs">
+        <button id="showLogin" class="active">Login</button>
+        <button id="showRegister">Register</button>
+      </div>
+
+      <form id="loginForm">
+        <label>Email<input type="email" id="loginEmail" required></label>
+        <label>Password<input type="password" id="loginPassword" required></label>
+        <button type="submit">Login</button>
+      </form>
+
+      <form id="registerForm" class="hidden">
+        <label>Name<input type="text" id="registerName" required></label>
+        <label>Email<input type="email" id="registerEmail" required></label>
+        <label>Password (minimum 8 characters)<input type="password" id="registerPassword" minlength="8" required></label>
+        <button type="submit">Create account</button>
+      </form>
+    </section>
+
+    <section id="dashboard" class="hidden">
+      <div class="welcome">
+        <div><h2 id="welcomeText">Welcome</h2><p>Your goals are private to your account.</p></div>
+        <button id="logout" class="secondary">Logout</button>
+      </div>
+      <form id="goalForm" class="goal-form">
+        <input id="goalTitle" placeholder="Enter a goal..." required>
+        <button type="submit">Add goal</button>
+      </form>
+      <ul id="goalList"></ul>
+    </section>
+    <p id="message" role="status"></p>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
